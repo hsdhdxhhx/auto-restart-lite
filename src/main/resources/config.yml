@@ -1,0 +1,59 @@
+# AutoRestartLite Configuration
+
+# Scheduling mode:
+# - SCHEDULE: Restart at fixed times of day listed under "schedule.times".
+# - INTERVAL: Restart every N minutes configured under "interval.minutes".
+mode: SCHEDULE
+
+schedule:
+  # Timezone ID (e.g., "UTC", "Asia/Taipei", "America/New_York", or "system" for server local time)
+  timezone: "UTC"
+  # 24-hour HH:mm format
+  times:
+    - "04:00"
+    - "16:00"
+
+interval:
+  # Restart interval in minutes when mode is INTERVAL
+  minutes: 360
+
+countdown:
+  # Countdown stages in seconds when warnings are broadcast
+  warning-stages: [300, 180, 60, 30, 10, 5, 4, 3, 2, 1]
+
+  chat:
+    enabled: true
+    message: "<gold>[AutoRestart]</gold> <white>Server restarting in <yellow>{time}</yellow>.</white>"
+
+  title:
+    enabled: true
+    title: "<red>Server Restart</red>"
+    subtitle: "<white>Restarting in <yellow>{time}</yellow></white>"
+    fade-in-ms: 250
+    stay-ms: 1500
+    fade-out-ms: 250
+
+  action-bar:
+    enabled: true
+    message: "<gold>Restarting in <yellow>{time}</yellow></gold>"
+
+pre-restart:
+  # Seconds before restart to execute pre-restart commands (0 runs immediately before Bukkit.restart())
+  delay-seconds: 3
+  # Console commands executed before restarting (without leading slash)
+  commands:
+    - "save-all"
+
+messages:
+  prefix: "<gold>[AutoRestart]</gold> "
+  no-permission: "<red>You do not have permission to use this command.</red>"
+  status-scheduled: "<white>Next restart at <yellow>{datetime}</yellow> (<aqua>{time}</aqua> remaining).</white>"
+  status-none: "<gray>No restart is currently scheduled.</gray>"
+  now-started: "<white>Manual restart countdown started: <yellow>{time}</yellow>.</white>"
+  delayed: "<white>Restart delayed by <yellow>{minutes}</yellow> minute(s). New time: <aqua>{time}</aqua>.</white>"
+  delay-none: "<red>No active restart is scheduled to delay.</red>"
+  cancelled: "<white>Scheduled restart has been cancelled. Run <yellow>/autorestart reload</yellow> to re-enable.</white>"
+  cancel-none: "<gray>No active restart is scheduled to cancel.</gray>"
+  reloaded: "<green>Configuration reloaded. Next restart updated.</green>"
+  invalid-number: "<red>Please provide a valid positive integer.</red>"
+  usage: "<gray>Usage: /autorestart <status|now|delay|cancel|reload></gray>"

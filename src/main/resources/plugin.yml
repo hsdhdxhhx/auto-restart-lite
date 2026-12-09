@@ -1,0 +1,19 @@
+name: AutoRestartLite
+version: '1.0.0'
+main: io.github.hsdhdxhhx.autorestartlite.AutoRestartLite
+api-version: '26.1'
+description: Lightweight scheduled auto-restart plugin for Paper servers.
+author: hsdhdxhhx
+website: https://github.com/hsdhdxhhx/auto-restart-lite
+
+commands:
+  autorestart:
+    description: Manage scheduled server restarts.
+    aliases: [ar]
+    usage: /autorestart <status|now|delay|cancel|reload>
+    permission: autorestartlite.admin
+
+permissions:
+  autorestartlite.admin:
+    description: Allows full access to AutoRestartLite commands.
+    default: op

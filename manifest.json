@@ -1,0 +1,24 @@
+{
+  "title": "AutoRestartLite",
+  "slug_candidates": [
+    "auto-restart-lite",
+    "auto-restart-lite-paper",
+    "auto-restart"
+  ],
+  "summary": "Lightweight scheduled and interval auto-restart plugin for Paper 26.x with multi-stage countdown warnings.",
+  "categories": [
+    "management"
+  ],
+  "game_versions": [
+    "26.1",
+    "26.1.1",
+    "26.1.2",
+    "26.2",
+    "26.3",
+    "26.4"
+  ],
+  "source_url": "https://github.com/hsdhdxhhx/auto-restart-lite",
+  "issues_url": "https://github.com/hsdhdxhhx/auto-restart-lite/issues",
+  "jar_filename": "AutoRestartLite-1.0.0.jar",
+  "version": "1.0.0"
+}
